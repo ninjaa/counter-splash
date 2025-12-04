@@ -1,48 +1,61 @@
 import { RigidBody } from "@react-three/rapier";
 import { Box } from "@react-three/drei";
 import { Target } from "./Target";
+import { Building } from "./Environment/Building";
+import { Tree, Hydrant } from "./Environment/Props";
+import { useMemo } from "react";
+import { createRoadTexture } from "../utils/textures";
 
 export const Level = () => {
+  const roadTexture = useMemo(() => createRoadTexture(), []);
+
   return (
     <>
       {/* GROUND */}
       <RigidBody type="fixed" friction={1}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <planeGeometry args={[100, 100]} />
-          <meshStandardMaterial color="#e2e8f0" />
+          <planeGeometry args={[200, 200]} />
+          <meshStandardMaterial map={roadTexture} color="#475569" />
         </mesh>
       </RigidBody>
 
       {/* STREET MARKINGS (Visual Only) */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]} receiveShadow>
-        <planeGeometry args={[10, 100]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} receiveShadow>
+        <planeGeometry args={[8, 200]} />
         <meshStandardMaterial color="#334155" />
+      </mesh>
+      {/* Dashed Line */}
+       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]} receiveShadow>
+        <planeGeometry args={[0.5, 200]} />
+        <meshStandardMaterial color="#fbbf24" /> {/* Yellow Line */}
       </mesh>
 
       {/* BUILDINGS */}
-      {/* Building 1: Left Block */}
-      <RigidBody type="fixed" colliders="cuboid">
-        <Box args={[10, 20, 10]} position={[-15, 10, 0]} receiveShadow castShadow>
-          <meshStandardMaterial color="#fbcfe8" /> {/* Pastel Pink */}
-        </Box>
-      </RigidBody>
+      {/* Left Side */}
+      <Building position={[-25, 15, 0]} size={[20, 30, 20]} color="#fbcfe8" />
+      <Building position={[-25, 20, 25]} size={[20, 40, 20]} color="#c4b5fd" />
+      <Building position={[-25, 12, -25]} size={[20, 24, 20]} color="#bae6fd" />
 
-      {/* Building 2: Right Block */}
-      <RigidBody type="fixed" colliders="cuboid">
-        <Box args={[10, 25, 10]} position={[15, 12.5, 5]} receiveShadow castShadow>
-          <meshStandardMaterial color="#bae6fd" /> {/* Pastel Blue */}
-        </Box>
-      </RigidBody>
+      {/* Right Side */}
+      <Building position={[25, 18, 5]} size={[20, 36, 20]} color="#a7f3d0" />
+      <Building position={[25, 10, 30]} size={[20, 20, 20]} color="#fde68a" />
+      <Building position={[25, 25, -20]} size={[20, 50, 20]} color="#e9d5ff" />
 
-      {/* Building 3: Back Block */}
-      <RigidBody type="fixed" colliders="cuboid">
-        <Box args={[20, 15, 8]} position={[0, 7.5, -20]} receiveShadow castShadow>
-          <meshStandardMaterial color="#bbf7d0" /> {/* Pastel Green */}
-        </Box>
-      </RigidBody>
+      {/* Back Alley */}
+      <Building position={[0, 10, -40]} size={[40, 20, 10]} color="#cbd5e1" />
       
+      {/* PROPS */}
+      <Tree position={[-8, 0, 5]} />
+      <Tree position={[-8, 0, 15]} />
+      <Tree position={[-8, 0, -5]} />
+      
+      <Tree position={[8, 0, 10]} />
+      <Tree position={[8, 0, -10]} />
+
+      <Hydrant position={[6, 1, 0]} />
+      <Hydrant position={[-6, 1, 20]} />
+
       {/* OBSTACLES */}
-      {/* Simple Boxes acting as Crates/Cover */}
       <RigidBody type="dynamic" position={[2, 2, 5]}>
         <Box args={[1, 1, 1]} castShadow>
           <meshStandardMaterial color="orange" />
