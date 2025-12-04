@@ -4,7 +4,10 @@
 
 CounterSplash is a browser-based First Person Shooter (FPS) built with React and Three.js. It features physics-based movement, water balloon grenades, and a vibrant cel-shaded aesthetic.
 
-![CounterSplash Screenshot](https://via.placeholder.com/800x400?text=CounterSplash+Gameplay)
+<p align="center">
+  <img src="public/screenshots/start-screen.png" alt="CounterSplash Start Screen" width="45%" />
+  <img src="public/screenshots/gameplay.png" alt="CounterSplash Gameplay" width="45%" />
+</p>
 
 ## 🎮 How to Play
 
